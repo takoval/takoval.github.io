@@ -4,31 +4,115 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taras Karabas: games</title>
+<meta name="description" content="Board and card games for iPhone and Android, made in Ukraine: Polonyna, Grazhda, Black Council, Marmot Mortar and Dots.">
+<meta property="og:title" content="Taras Karabas: games">
+<meta property="og:description" content="Board and card games for iPhone and Android, made in Ukraine.">
+<meta property="og:image" content="https://takoval.github.io/img/polonyna.png">
+<link rel="icon" href="img/polonyna.png">
 <style>
-  :root { color-scheme: light dark; --bg: #f6f4ef; --fg: #1f1d1a; --muted: #6b665d; --link: #8a3b12; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #1b1c22; --fg: #ece8df; --muted: #a39d92; --link: #e0a46e; } }
+  :root { color-scheme: light dark; --bg: #f6f4ef; --fg: #1f1d1a; --muted: #6b665d; --link: #8a3b12; --card: #fffdf8; --line: #e3ddd2; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1b1c22; --fg: #ece8df; --muted: #a39d92; --link: #e0a46e; --card: #23242b; --line: #34353d; } }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 system-ui, sans-serif; }
-  main { max-width: 640px; margin: 0 auto; padding: 48px 16px; }
-  h1 { font-size: 1.6rem; margin: 0 0 4px; }
-  p.sub { color: var(--muted); margin: 0 0 32px; }
-  ul { list-style: none; padding: 0; margin: 0; }
-  li { padding: 16px 0; border-top: 1px solid color-mix(in srgb, var(--fg) 15%, transparent); }
-  li strong { display: block; font-size: 1.1rem; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 16px 64px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 1.7rem; margin: 0; }
+  p.sub { color: var(--muted); margin: 4px 0 28px; }
+  .lang button { background: none; border: 1px solid var(--line); color: var(--fg); border-radius: 8px; padding: 4px 10px; font: inherit; font-size: .9rem; cursor: pointer; }
+  .lang button[aria-pressed="true"] { border-color: var(--link); color: var(--link); }
+  .game { display: grid; grid-template-columns: 96px 1fr; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin: 0 0 16px; scroll-margin-top: 16px; }
+  .game img { width: 96px; height: 96px; border-radius: 22px; }
+  .game h2 { font-size: 1.2rem; margin: 0 0 4px; }
+  .game p { margin: 0 0 10px; }
+  .stores { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stores a, .stores span { font-size: .92rem; border-radius: 999px; padding: 5px 12px; text-decoration: none; }
+  .stores a { background: var(--link); color: var(--bg); }
+  .stores span { border: 1px dashed var(--line); color: var(--muted); }
+  .small { font-size: .85rem; color: var(--muted); margin-top: 8px; }
+  .small a { color: var(--muted); }
+  footer { color: var(--muted); font-size: .9rem; margin-top: 32px; }
   a { color: var(--link); }
 </style>
 </head>
 <body>
 <main>
-  <h1>Taras Karabas</h1>
-  <p class="sub">Board and card games for Android and iPhone.</p>
-  <ul>
-    <li><strong>Black Council</strong> A hidden-role card game at the Cossack council of 1663.
-      <a href="https://sites.google.com/view/black-council-game">Privacy policy</a></li>
-    <li><strong>Grazhda: Carpathian Tiles</strong>
-      <a href="https://sites.google.com/view/grazhda-game">Privacy policy</a></li>
-    <li><strong>Polonyna: Highland Board Game</strong>
-      <a href="https://sites.google.com/view/polonyna">Privacy policy</a></li>
-  </ul>
+  <header>
+    <h1 data-t="title">Taras Karabas</h1>
+    <div class="lang"><button data-lang="en">English</button> <button data-lang="uk">Українська</button></div>
+  </header>
+  <p class="sub" data-t="sub"></p>
+  <div id="games"></div>
+  <footer>
+    <p data-t="contact"></p>
+  </footer>
 </main>
+<script>
+// Store links: set a link once the game is public in that store; null shows "Coming soon".
+// The games open this page from "More games" (anchors: #polonyna, #grazhda, ...).
+const GAMES = [
+  { id: "polonyna", icon: "img/polonyna.png",
+    name: { en: "Polonyna: Highland Board Game", uk: "Полонина: настільна гра" },
+    text: { en: "Hex trading strategy: settle a Carpathian valley, trade, build homesteads and villages, and race to 10 renown against bots or friends online.",
+            uk: "Стратегія з гексами й торгівлею: освойте карпатську долину, торгуйте, будуйте хутори й села і першими здобудьте 10 слави, з ботами чи з друзями онлайн." },
+    appStore: null,
+    play: "https://play.google.com/store/apps/details?id=com.takoval.polonyna",
+    privacy: "https://sites.google.com/view/polonyna" },
+  { id: "grazhda", icon: "img/grazhda.png",
+    name: { en: "Grazhda: Carpathian Tiles", uk: "Ґражда: карпатські плитки" },
+    text: { en: "Lay Carpathian tiles, place your gazdas on trails, towns, churches and meadows, and win renown against bots or friends.",
+            uk: "Складайте Карпати з плиток, ставте ґаздів на стежки, ґражди, церкви й полонини і здобувайте славу з ботами й друзями." },
+    appStore: null, play: null,
+    privacy: "https://sites.google.com/view/grazhda-game" },
+  { id: "black-council", icon: "img/black-council.png",
+    name: { en: "Black Council", uk: "Чорна Рада" },
+    text: { en: "Hetman, conspirators and a sorcerer: a Cossack card game of hidden roles at the council of 1663.",
+            uk: "Гетьман, змовники й характерник: козацька карткова гра з прихованими ролями на раді 1663 року." },
+    appStore: "https://apps.apple.com/app/id6838474145", play: null,
+    privacy: "https://sites.google.com/view/black-council-game" },
+  { id: "marmot-mortar", icon: "img/marmot-mortar.png",
+    name: { en: "Marmot Mortar", uk: "Бабаки: Сільський заміс" },
+    text: { en: "Turn-based artillery with marmots: aim, fire and blow the ground to pieces.",
+            uk: "Покрокова артилерія з бабаками: цілься, стріляй і розноси землю на шматки." },
+    appStore: "https://apps.apple.com/app/id6840626747", play: null,
+    privacy: "https://babakh.polonyna.net/privacy" },
+  { id: "dots", icon: "img/dots.png",
+    name: { en: "Dots: Squared Paper Game", uk: "Точки: гра в клітинку" },
+    text: { en: "The pencil and paper classic: surround your rival's dots on squared paper. Hand-drawn ink, bots of three levels, two players on one phone.",
+            uk: "Класика з зошита: оточуйте точки суперника на папері в клітинку. Ручка від руки, боти трьох рівнів, двоє на одному телефоні." },
+    appStore: null, play: null,
+    privacy: "https://dots-game.polonyna.net/privacy" },
+];
+const T = {
+  en: { title: "Taras Karabas", sub: "Board and card games for iPhone and Android, made in Ukraine. Every game is free to try.",
+        soon: "coming soon", privacy: "Privacy policy",
+        contact: 'Press, questions and promo codes: <a href="mailto:dupidupu3@gmail.com">dupidupu3@gmail.com</a>' },
+  uk: { title: "Тарас Карабас", sub: "Настільні й карткові ігри для iPhone та Android, зроблені в Україні. Кожну гру можна спробувати безкоштовно.",
+        soon: "незабаром", privacy: "Політика конфіденційності",
+        contact: 'Преса, запитання і промокоди: <a href="mailto:dupidupu3@gmail.com">dupidupu3@gmail.com</a>' },
+};
+function store(label, url, t) {
+  return url ? `<a href="${url}" rel="noopener">${label}</a>` : `<span>${label}: ${t.soon}</span>`;
+}
+function render(lang) {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => { el.innerHTML = t[el.dataset.t]; });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  document.getElementById("games").innerHTML = GAMES.map(g => `
+    <section class="game" id="${g.id}">
+      <img src="${g.icon}" alt="" width="96" height="96">
+      <div>
+        <h2>${g.name[lang]}</h2>
+        <p>${g.text[lang]}</p>
+        <div class="stores">${store("App Store", g.appStore, t)}${store("Google Play", g.play, t)}</div>
+        <div class="small"><a href="${g.privacy}">${t.privacy}</a></div>
+      </div>
+    </section>`).join("");
+}
+const asked = new URLSearchParams(location.search).get("lang");
+const lang = asked in T ? asked : (navigator.language || "en").toLowerCase().startsWith("uk") ? "uk" : "en";
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => render(b.dataset.lang));
+render(lang);
+if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+</script>
 </body>
 </html>
