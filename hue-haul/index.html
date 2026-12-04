@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hue Haul: support</title>
+<link rel="icon" href="icon.png">
+<style>
+  :root { color-scheme: light dark; --bg: #f6f4ef; --fg: #1f1d1a; --muted: #6b665d; --link: #8a3b12; --card: #fffdf8; --line: #e3ddd2; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1b1c22; --fg: #ece8df; --muted: #a39d92; --link: #e0a46e; --card: #23242b; --line: #34353d; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 system-ui, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 16px 64px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 1.7rem; margin: 0; }
+  p.sub { color: var(--muted); margin: 4px 0 28px; }
+  .lang button { background: none; border: 1px solid var(--line); color: var(--fg); border-radius: 8px; padding: 4px 10px; font: inherit; font-size: .9rem; cursor: pointer; }
+  .lang button[aria-pressed="true"] { border-color: var(--link); color: var(--link); }
+  .game { display: grid; grid-template-columns: 96px 1fr; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin: 0 0 16px; scroll-margin-top: 16px; }
+  .game img { width: 96px; height: 96px; border-radius: 22px; }
+  .game h2 { font-size: 1.2rem; margin: 0 0 4px; }
+  .game p { margin: 0 0 10px; }
+  .stores { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stores a, .stores span { font-size: .92rem; border-radius: 999px; padding: 5px 12px; text-decoration: none; }
+  .stores a { background: var(--link); color: var(--bg); }
+  .stores span { border: 1px dashed var(--line); color: var(--muted); }
+  .small { font-size: .85rem; color: var(--muted); margin-top: 8px; }
+  .small a { color: var(--muted); }
+  footer { color: var(--muted); font-size: .9rem; margin-top: 32px; }
+  a { color: var(--link); }
+</style>
+<style>
+  .top { display: flex; gap: 16px; align-items: center; margin-bottom: 24px; }
+  .top img { width: 72px; height: 72px; border-radius: 16px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 6px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><img src="icon.png" alt=""><div><h1>Hue Haul</h1><p class="sub" style="margin:4px 0 0">by <a href="../">Taras Karabas</a></p></div></div>
+  <p>A colour puzzle for iPhone and Android: tap crates, mix colours and load every truck before the dock fills up.</p>
+  <h2>Support</h2>
+  <p>Found a bug, stuck on a level or have an idea? Write to <a href="mailto:dupidupu3@gmail.com">dupidupu3@gmail.com</a> and tell us your phone model and the level number.</p>
+  <h2>Your progress</h2>
+  <p>Progress is saved only on your phone. Uninstalling the game deletes it.</p>
+  <footer><p><a href="./">Support</a> · <a href="privacy.html">Privacy policy</a> · <a href="../">All games</a></p></footer>
+</main>
+</body>
+</html>
