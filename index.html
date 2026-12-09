@@ -31,7 +31,10 @@
   .small a { color: var(--muted); }
   footer { color: var(--muted); font-size: .9rem; margin-top: 32px; }
   a { color: var(--link); }
-  h2.section { font-size: 1.35rem; margin: 32px 0 14px; }
+  .tabs { display: flex; gap: 8px; margin: 0 0 20px; border-bottom: 1px solid var(--line); }
+  .tabs button { background: none; border: 0; border-bottom: 3px solid transparent; color: var(--muted); font: inherit; font-weight: 600; padding: 8px 14px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { color: var(--link); border-bottom-color: var(--link); }
+  [role="tabpanel"][hidden] { display: none; }
   .note { font-size: .88rem; color: var(--muted); border-left: 3px solid var(--line); padding: 2px 0 2px 10px; margin: 0 0 10px; }
 </style>
 </head>
@@ -42,10 +45,12 @@
     <div class="lang"><button data-lang="en">English</button> <button data-lang="uk">Українська</button></div>
   </header>
   <p class="sub" data-t="sub"></p>
-  <h2 class="section" id="apps" data-t="apps"></h2>
-  <div id="app-list"></div>
-  <h2 class="section" id="games-title" data-t="games"></h2>
-  <div id="games"></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-apps" aria-controls="apps" data-tab="apps" data-t="apps"></button>
+    <button role="tab" id="tab-games" aria-controls="games" data-tab="games" data-t="games"></button>
+  </div>
+  <div role="tabpanel" id="apps" aria-labelledby="tab-apps"></div>
+  <div role="tabpanel" id="games" aria-labelledby="tab-games"></div>
   <footer>
     <p data-t="contact"></p>
     <p data-t="legal"></p>
@@ -54,7 +59,7 @@
 </main>
 <script>
 // Store links: set a link once the app is public in that store; null shows "coming soon".
-// The apps open this page from "More games" / "More apps" (anchors: #polonyna, #medhug, ...).
+// The apps open this page from "More games" / "More apps" (anchors: #polonyna, #medhug, ...); #apps and #games open a tab.
 // note: a short safety notice shown under the description (no dashes in visible text).
 const APPS = [
   { id: "medhug", icon: "img/medhug.png",
@@ -178,14 +183,29 @@ function render(lang) {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(el => { el.innerHTML = t[el.dataset.t]; });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  document.getElementById("app-list").innerHTML = cards(APPS, lang, t);
+  document.getElementById("apps").innerHTML = cards(APPS, lang, t);
   document.getElementById("games").innerHTML = cards(GAMES, lang, t);
+}
+// Tabs: #apps / #games pick a tab; a card anchor (#polonyna, #medhug) opens the tab that holds it.
+function showTab(name) {
+  document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === name));
+  document.querySelectorAll('[role="tabpanel"]').forEach(p => p.hidden = p.id !== name);
+}
+function tabForHash() {
+  const id = location.hash.slice(1);
+  if (id === "apps" || id === "games") return id;
+  if (GAMES.some(g => g.id === id)) return "games";
+  return "apps";
 }
 const asked = new URLSearchParams(location.search).get("lang");
 const lang = asked in T ? asked : (navigator.language || "en").toLowerCase().startsWith("uk") ? "uk" : "en";
 document.querySelectorAll(".lang button").forEach(b => b.onclick = () => render(b.dataset.lang));
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { showTab(b.dataset.tab); history.replaceState(null, "", "#" + b.dataset.tab); });
 render(lang);
-if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+showTab(tabForHash());
+const target = location.hash && !["#apps", "#games"].includes(location.hash) ? document.querySelector(location.hash) : null;
+target?.scrollIntoView();
+window.addEventListener("hashchange", () => { showTab(tabForHash()); });
 </script>
 </body>
 </html>
