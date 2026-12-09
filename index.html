@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taras Karabas: games</title>
-<meta name="description" content="Board and card games for iPhone and Android, made in Ukraine: Polonyna, Grazhda, Black Council, Marmot Mortar and Dots.">
-<meta property="og:title" content="Taras Karabas: games">
-<meta property="og:description" content="Board and card games for iPhone and Android, made in Ukraine.">
+<title>Taras Karabas: games and apps</title>
+<meta name="description" content="Games and apps for iPhone and Android, made in Ukraine: MedHug, Polonyna, Grazhda, Black Council, Marmot Mortar and Dots.">
+<meta property="og:title" content="Taras Karabas: games and apps">
+<meta property="og:description" content="Games and apps for iPhone and Android, made in Ukraine.">
 <meta property="og:image" content="https://takoval.github.io/img/polonyna.png">
 <link rel="icon" href="img/polonyna.png">
 <style>
@@ -43,12 +43,19 @@
   <div id="games"></div>
   <footer>
     <p data-t="contact"></p>
+    <p data-t="legal"></p>
   </footer>
 </main>
 <script>
 // Store links: set a link once the game is public in that store; null shows "Coming soon".
 // The games open this page from "More games" (anchors: #polonyna, #grazhda, ...).
 const GAMES = [
+  { id: "medhug", icon: "img/medhug.png",
+    name: { en: "MedHug: Family Meds Care", uk: "MedHug: ліки й турбота рідних" },
+    text: { en: "Gentle medicine reminders that work offline, doctor's visit cards and adding medicines from a photo. Family members connect by QR code and hear when a dose is missed.",
+            uk: "Лагідні нагадування про ліки, що працюють без інтернету, картки візитів до лікаря і додавання ліків з фото. Рідні підключаються за QR-кодом і дізнаються, коли дозу пропущено." },
+    appStore: null, play: null,
+    privacy: "https://takoval.github.io/blackout-data/medhug/privacy/" },
   { id: "polonyna", icon: "img/polonyna.png",
     name: { en: "Polonyna: Highland Board Game", uk: "Полонина: настільна гра" },
     text: { en: "Hex trading strategy: settle a Carpathian valley, trade, build homesteads and villages, and race to 10 renown against bots or friends online.",
@@ -82,12 +89,14 @@ const GAMES = [
     privacy: "https://dots-game.polonyna.net/privacy" },
 ];
 const T = {
-  en: { title: "Taras Karabas", sub: "Board and card games for iPhone and Android, made in Ukraine. Every game is free to try.",
+  en: { title: "Taras Karabas", sub: "Games and apps for iPhone and Android, made in Ukraine. Every one is free to try.",
         soon: "coming soon", privacy: "Privacy policy",
-        contact: 'Press, questions and promo codes: <a href="mailto:dupidupu3@gmail.com">dupidupu3@gmail.com</a>' },
-  uk: { title: "Тарас Карабас", sub: "Настільні й карткові ігри для iPhone та Android, зроблені в Україні. Кожну гру можна спробувати безкоштовно.",
+        contact: 'Press, questions and promo codes: <a href="mailto:dupidupu3@gmail.com">dupidupu3@gmail.com</a>',
+        legal: "Developer: Taras Koval, sole proprietor (FOP), Kyiv, Ukraine. Apps are published under the name Taras Karabas." },
+  uk: { title: "Тарас Карабас", sub: "Ігри й застосунки для iPhone та Android, зроблені в Україні. Кожен можна спробувати безкоштовно.",
         soon: "незабаром", privacy: "Політика конфіденційності",
-        contact: 'Преса, запитання і промокоди: <a href="mailto:dupidupu3@gmail.com">dupidupu3@gmail.com</a>' },
+        contact: 'Преса, запитання і промокоди: <a href="mailto:dupidupu3@gmail.com">dupidupu3@gmail.com</a>',
+        legal: "Розробник: ФОП Коваль Тарас, Київ, Україна. Застосунки виходять під іменем Тарас Карабас." },
 };
 function store(label, url, t) {
   return url ? `<a href="${url}" rel="noopener">${label}</a>` : `<span>${label}: ${t.soon}</span>`;
