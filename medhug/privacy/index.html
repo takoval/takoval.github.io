@@ -13,7 +13,7 @@ main{max-width:720px;margin:0 auto;padding:40px 18px 64px}.top{display:flex;gap:
 <div class="lang" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="uk">Українська</button><button data-l="es">Español</button><button data-l="fr">Français</button><button data-l="it">Italiano</button><button data-l="de">Deutsch</button><button data-l="pt">Português</button></div>
 <section lang="en" data-title="MedHug: privacy policy">
 <h1 class="t">MedHug: privacy policy</h1>
-<p>Last updated: 8 December 2026</p>
+<p>Last updated: 9 December 2026</p>
 <p>MedHug (“the app”) reminds an older person to take medicines and go to doctor visits, and lets family members who look after them see that everything is fine. It is made by Taras Koval (“we”).</p>
 <h2>The short version</h2>
 <ul>
@@ -33,7 +33,7 @@ main{max-width:720px;margin:0 auto;padding:40px 18px 64px}.top{display:flex;gap:
 <h2>Who processes the data</h2>
 <ul>
 <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore, Cloud Messaging): the database is in the European Union (multi-region eur3). Google acts as our processor under the Firebase data processing terms.</li>
-<li><strong>Our own server</strong> in the European Union (Oracle Cloud, Stockholm, Sweden), which checks deadlines and sends alerts to family members. It holds the data it needs in memory while running and writes none of it to disk.</li>
+<li><strong>Our own server</strong> on Cloudflare Workers (Cloudflare, Inc.), which checks deadlines and sends alerts to family members. Its data is kept in the European Union (Durable Objects, EU jurisdiction), and Cloudflare acts as our processor. It keeps only a minimal working copy: nicknames, schedule times, dose states, when the phone last checked in, notification tokens and settings. It keeps no medicine names, notes, doctors, phone numbers or addresses; it reads medicine names only to record a missed dose in the database.</li>
 <li><strong>Apple and Google</strong> handle sign-in and in-app subscriptions under their own policies. We never receive payment card details.</li>
 </ul>
 <p>Data is encrypted in transit (TLS) and at rest by the providers.</p>
@@ -54,7 +54,7 @@ main{max-width:720px;margin:0 auto;padding:40px 18px 64px}.top{display:flex;gap:
 </section>
 <section lang="uk" data-title="MedHug: політика конфіденційності" hidden>
 <h1 class="t">MedHug: політика конфіденційності</h1>
-<p>Оновлено: 8 грудня 2026 р.</p>
+<p>Оновлено: 9 грудня 2026 р.</p>
 <p>MedHug («застосунок») нагадує літній людині приймати ліки й ходити на візити до лікаря та дає змогу рідним, які про неї дбають, бачити, що все гаразд. Його створює Taras Koval («ми»).</p>
 <h2>Коротко</h2>
 <ul>
@@ -74,7 +74,7 @@ main{max-width:720px;margin:0 auto;padding:40px 18px 64px}.top{display:flex;gap:
 <h2>Хто обробляє дані</h2>
 <ul>
 <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore, Cloud Messaging): база даних розташована в Європейському Союзі (мультирегіон eur3). Google діє як наш обробник згідно з умовами обробки даних Firebase.</li>
-<li><strong>Наш власний сервер</strong> у Європейському Союзі (Oracle Cloud, Стокгольм, Швеція), який стежить за строками й надсилає сповіщення рідним. Під час роботи він тримає потрібні дані в пам'яті й нічого з них не записує на диск.</li>
+<li><strong>Наш власний сервер</strong> на Cloudflare Workers (Cloudflare, Inc.), який стежить за строками й надсилає сповіщення рідним. Його дані зберігаються в Європейському Союзі (Durable Objects, юрисдикція ЄС), а Cloudflare діє як наш обробник. Він зберігає лише мінімальну робочу копію: короткі імена, час прийомів, стан доз, коли телефон востаннє виходив на зв'язок, токени сповіщень і налаштування. Назв ліків, нотаток, лікарів, номерів телефонів і адрес він не зберігає; назви ліків він лише читає, щоб записати пропущений прийом у базу.</li>
 <li><strong>Apple і Google</strong> відповідають за вхід і підписки в застосунку згідно з власними політиками. Ми ніколи не отримуємо даних платіжних карток.</li>
 </ul>
 <p>Дані шифруються під час передавання (TLS) і під час зберігання засобами постачальників.</p>
@@ -95,7 +95,7 @@ main{max-width:720px;margin:0 auto;padding:40px 18px 64px}.top{display:flex;gap:
 </section>
 <section lang="es" data-title="MedHug: política de privacidad" hidden>
 <h1 class="t">MedHug: política de privacidad</h1>
-<p>Última actualización: 8 de diciembre de 2026</p>
+<p>Última actualización: 9 de diciembre de 2026</p>
 <p>MedHug («la aplicación») recuerda a una persona mayor que tome sus medicamentos y que vaya a sus citas médicas, y permite que los familiares que la cuidan vean que todo va bien. La desarrolla Taras Koval («nosotros»).</p>
 <h2>En resumen</h2>
 <ul>
@@ -115,7 +115,7 @@ main{max-width:720px;margin:0 auto;padding:40px 18px 64px}.top{display:flex;gap:
 <h2>Quién trata los datos</h2>
 <ul>
 <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore, Cloud Messaging): la base de datos está en la Unión Europea (multirregión eur3). Google actúa como encargado del tratamiento según las condiciones de tratamiento de datos de Firebase.</li>
-<li><strong>Nuestro propio servidor</strong> en la Unión Europea (Oracle Cloud, Estocolmo, Suecia), que vigila los plazos y envía avisos a los familiares. Mientras funciona mantiene en memoria los datos que necesita y no escribe ninguno en disco.</li>
+<li><strong>Nuestro propio servidor</strong> en Cloudflare Workers (Cloudflare, Inc.), que vigila los plazos y envía avisos a los familiares. Sus datos se guardan en la Unión Europea (Durable Objects, jurisdicción de la UE) y Cloudflare actúa como nuestro encargado del tratamiento. Solo guarda una copia de trabajo mínima: apodos, horarios de las tomas, estado de las dosis, cuándo se conectó el teléfono por última vez, tokens de notificación y ajustes. No guarda nombres de medicamentos, notas, médicos, números de teléfono ni direcciones; solo lee los nombres de los medicamentos para registrar una toma perdida en la base de datos.</li>
 <li><strong>Apple y Google</strong> gestionan el inicio de sesión y las suscripciones dentro de la aplicación según sus propias políticas. Nunca recibimos datos de tarjetas de pago.</li>
 </ul>
 <p>Los datos se cifran en tránsito (TLS) y en reposo por parte de los proveedores.</p>
@@ -136,7 +136,7 @@ main{max-width:720px;margin:0 auto;padding:40px 18px 64px}.top{display:flex;gap:
 </section>
 <section lang="fr" data-title="MedHug : politique de confidentialité" hidden>
 <h1 class="t">MedHug : politique de confidentialité</h1>
-<p>Dernière mise à jour : 8 décembre 2026</p>
+<p>Dernière mise à jour : 9 décembre 2026</p>
 <p>MedHug (« l’application ») rappelle à une personne âgée de prendre ses médicaments et d’aller à ses rendez-vous médicaux, et permet aux proches qui veillent sur elle de voir que tout va bien. Elle est développée par Taras Koval (« nous »).</p>
 <h2>En bref</h2>
 <ul>
@@ -156,7 +156,7 @@ main{max-width:720px;margin:0 auto;padding:40px 18px 64px}.top{display:flex;gap:
 <h2>Qui traite les données</h2>
 <ul>
 <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore, Cloud Messaging) : la base de données se trouve dans l’Union européenne (multirégion eur3). Google agit en tant que sous-traitant conformément aux conditions de traitement des données de Firebase.</li>
-<li><strong>Notre propre serveur</strong> dans l’Union européenne (Oracle Cloud, Stockholm, Suède), qui surveille les échéances et envoie les alertes aux proches. Il garde en mémoire les données dont il a besoin pendant son fonctionnement et n’en écrit aucune sur disque.</li>
+<li><strong>Notre propre serveur</strong> sur Cloudflare Workers (Cloudflare, Inc.), qui surveille les échéances et envoie les alertes aux proches. Ses données sont conservées dans l’Union européenne (Durable Objects, juridiction UE) et Cloudflare agit en tant que notre sous-traitant. Il ne garde qu’une copie de travail minimale : surnoms, heures des prises, état des doses, dernière connexion du téléphone, jetons de notification et réglages. Il ne garde ni noms de médicaments, ni notes, ni médecins, ni numéros de téléphone, ni adresses ; il lit les noms des médicaments uniquement pour enregistrer une prise manquée dans la base de données.</li>
 <li><strong>Apple et Google</strong> gèrent la connexion et les abonnements intégrés selon leurs propres politiques. Nous ne recevons jamais de données de carte bancaire.</li>
 </ul>
 <p>Les données sont chiffrées en transit (TLS) et au repos par les fournisseurs.</p>
@@ -177,7 +177,7 @@ main{max-width:720px;margin:0 auto;padding:40px 18px 64px}.top{display:flex;gap:
 </section>
 <section lang="it" data-title="MedHug: informativa sulla privacy" hidden>
 <h1 class="t">MedHug: informativa sulla privacy</h1>
-<p>Ultimo aggiornamento: 8 dicembre 2026</p>
+<p>Ultimo aggiornamento: 9 dicembre 2026</p>
 <p>MedHug («l’app») ricorda a una persona anziana di prendere i farmaci e di andare alle visite mediche, e permette ai familiari che si prendono cura di lei di vedere che va tutto bene. È sviluppata da Taras Koval («noi»).</p>
 <h2>In breve</h2>
 <ul>
@@ -197,7 +197,7 @@ main{max-width:720px;margin:0 auto;padding:40px 18px 64px}.top{display:flex;gap:
 <h2>Chi tratta i dati</h2>
 <ul>
 <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore, Cloud Messaging): il database si trova nell’Unione europea (multiregione eur3). Google agisce come nostro responsabile del trattamento ai sensi dei termini sul trattamento dei dati di Firebase.</li>
-<li><strong>Il nostro server</strong> nell’Unione europea (Oracle Cloud, Stoccolma, Svezia), che controlla le scadenze e invia gli avvisi ai familiari. Durante il funzionamento tiene in memoria i dati di cui ha bisogno e non ne scrive nessuno su disco.</li>
+<li><strong>Il nostro server</strong> su Cloudflare Workers (Cloudflare, Inc.), che controlla le scadenze e invia gli avvisi ai familiari. I suoi dati sono conservati nell’Unione europea (Durable Objects, giurisdizione UE) e Cloudflare agisce come nostro responsabile del trattamento. Conserva solo una copia di lavoro minima: soprannomi, orari delle assunzioni, stato delle dosi, ultimo collegamento del telefono, token delle notifiche e impostazioni. Non conserva nomi di farmaci, note, medici, numeri di telefono né indirizzi; legge i nomi dei farmaci solo per registrare un’assunzione mancata nel database.</li>
 <li><strong>Apple e Google</strong> gestiscono l’accesso e gli abbonamenti in-app secondo le proprie informative. Non riceviamo mai i dati delle carte di pagamento.</li>
 </ul>
 <p>I dati sono cifrati in transito (TLS) e a riposo dai fornitori.</p>
@@ -218,7 +218,7 @@ main{max-width:720px;margin:0 auto;padding:40px 18px 64px}.top{display:flex;gap:
 </section>
 <section lang="de" data-title="MedHug: Datenschutzerklärung" hidden>
 <h1 class="t">MedHug: Datenschutzerklärung</h1>
-<p>Zuletzt aktualisiert: 8. Dezember 2026</p>
+<p>Zuletzt aktualisiert: 9. Dezember 2026</p>
 <p>MedHug („die App“) erinnert ältere Menschen daran, ihre Medikamente zu nehmen und zu Arztterminen zu gehen, und lässt die Angehörigen, die sich um sie kümmern, sehen, dass alles in Ordnung ist. Sie wird von Taras Koval („wir“) entwickelt.</p>
 <h2>Kurz gesagt</h2>
 <ul>
@@ -238,7 +238,7 @@ main{max-width:720px;margin:0 auto;padding:40px 18px 64px}.top{display:flex;gap:
 <h2>Wer die Daten verarbeitet</h2>
 <ul>
 <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore, Cloud Messaging): Die Datenbank befindet sich in der Europäischen Union (Multi-Region eur3). Google ist unser Auftragsverarbeiter gemäß den Firebase-Bedingungen zur Datenverarbeitung.</li>
-<li><strong>Unser eigener Server</strong> in der Europäischen Union (Oracle Cloud, Stockholm, Schweden), der Fristen prüft und Hinweise an Angehörige sendet. Er hält die benötigten Daten während des Betriebs im Arbeitsspeicher und schreibt nichts davon auf die Festplatte.</li>
+<li><strong>Unser eigener Server</strong> auf Cloudflare Workers (Cloudflare, Inc.), der Fristen prüft und Hinweise an Angehörige sendet. Seine Daten werden in der Europäischen Union gespeichert (Durable Objects, EU-Jurisdiktion); Cloudflare handelt als unser Auftragsverarbeiter. Er speichert nur eine minimale Arbeitskopie: Spitznamen, Einnahmezeiten, Dosisstatus, wann sich das Telefon zuletzt gemeldet hat, Benachrichtigungs-Tokens und Einstellungen. Medikamentennamen, Notizen, Ärzte, Telefonnummern und Adressen speichert er nicht; Medikamentennamen liest er nur, um eine verpasste Einnahme in der Datenbank zu vermerken.</li>
 <li><strong>Apple und Google</strong> wickeln die Anmeldung und In-App-Abos nach ihren eigenen Richtlinien ab. Wir erhalten niemals Zahlungskartendaten.</li>
 </ul>
 <p>Die Daten werden von den Anbietern bei der Übertragung (TLS) und im Ruhezustand verschlüsselt.</p>
@@ -259,7 +259,7 @@ main{max-width:720px;margin:0 auto;padding:40px 18px 64px}.top{display:flex;gap:
 </section>
 <section lang="pt" data-title="MedHug: política de privacidade" hidden>
 <h1 class="t">MedHug: política de privacidade</h1>
-<p>Última atualização: 8 de dezembro de 2026</p>
+<p>Última atualização: 9 de dezembro de 2026</p>
 <p>O MedHug (“o app”) lembra uma pessoa idosa de tomar os remédios e ir às consultas médicas, e permite que os familiares que cuidam dela vejam que está tudo bem. Ele é desenvolvido por Taras Koval (“nós”).</p>
 <h2>Resumo</h2>
 <ul>
@@ -279,7 +279,7 @@ main{max-width:720px;margin:0 auto;padding:40px 18px 64px}.top{display:flex;gap:
 <h2>Quem trata os dados</h2>
 <ul>
 <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore, Cloud Messaging): o banco de dados fica na União Europeia (multirregião eur3). O Google atua como nosso operador conforme os termos de tratamento de dados do Firebase.</li>
-<li><strong>Nosso próprio servidor</strong> na União Europeia (Oracle Cloud, Estocolmo, Suécia), que acompanha os prazos e envia avisos aos familiares. Enquanto funciona, ele mantém na memória os dados de que precisa e não grava nenhum deles em disco.</li>
+<li><strong>Nosso próprio servidor</strong> no Cloudflare Workers (Cloudflare, Inc.), que acompanha os prazos e envia avisos aos familiares. Os dados dele ficam guardados na União Europeia (Durable Objects, jurisdição da UE), e a Cloudflare atua como nosso operador. Ele guarda apenas uma cópia de trabalho mínima: apelidos, horários das tomas, estado das doses, quando o telefone se conectou pela última vez, tokens de notificação e configurações. Não guarda nomes de remédios, notas, médicos, números de telefone nem endereços; ele só lê os nomes dos remédios para registrar uma dose perdida no banco de dados.</li>
 <li><strong>Apple e Google</strong> cuidam do login e das assinaturas no app conforme suas próprias políticas. Nunca recebemos dados de cartão de pagamento.</li>
 </ul>
 <p>Os dados são criptografados em trânsito (TLS) e em repouso pelos provedores.</p>
