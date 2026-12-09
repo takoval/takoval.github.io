@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taras Karabas: games and apps</title>
-<meta name="description" content="Games and apps for iPhone and Android, made in Ukraine: MedHug, Polonyna, Grazhda, Black Council, Marmot Mortar and Dots.">
-<meta property="og:title" content="Taras Karabas: games and apps">
-<meta property="og:description" content="Games and apps for iPhone and Android, made in Ukraine.">
+<title>Taras Karabas: apps and games</title>
+<meta name="description" content="Apps and games for iPhone and Android, made in Ukraine: MedHug, Avtonomka, GenReady, YardReady, SepticReady, WoodReady, Polonyna, Grazhda, Black Council, Marmot Mortar, Hue Haul and Dots.">
+<meta property="og:title" content="Taras Karabas: apps and games">
+<meta property="og:description" content="Apps and games for iPhone and Android, made in Ukraine.">
 <meta property="og:image" content="https://takoval.github.io/img/polonyna.png">
 <link rel="icon" href="img/polonyna.png">
 <style>
@@ -31,6 +31,8 @@
   .small a { color: var(--muted); }
   footer { color: var(--muted); font-size: .9rem; margin-top: 32px; }
   a { color: var(--link); }
+  h2.section { font-size: 1.35rem; margin: 32px 0 14px; }
+  .note { font-size: .88rem; color: var(--muted); border-left: 3px solid var(--line); padding: 2px 0 2px 10px; margin: 0 0 10px; }
 </style>
 </head>
 <body>
@@ -40,22 +42,71 @@
     <div class="lang"><button data-lang="en">English</button> <button data-lang="uk">Українська</button></div>
   </header>
   <p class="sub" data-t="sub"></p>
+  <h2 class="section" id="apps" data-t="apps"></h2>
+  <div id="app-list"></div>
+  <h2 class="section" id="games-title" data-t="games"></h2>
   <div id="games"></div>
   <footer>
     <p data-t="contact"></p>
     <p data-t="legal"></p>
+    <p data-t="terms"></p>
   </footer>
 </main>
 <script>
-// Store links: set a link once the game is public in that store; null shows "Coming soon".
-// The games open this page from "More games" (anchors: #polonyna, #grazhda, ...).
-const GAMES = [
+// Store links: set a link once the app is public in that store; null shows "coming soon".
+// The apps open this page from "More games" / "More apps" (anchors: #polonyna, #medhug, ...).
+// note: a short safety notice shown under the description (no dashes in visible text).
+const APPS = [
   { id: "medhug", icon: "img/medhug.png",
     name: { en: "MedHug: Family Meds Care", uk: "MedHug: ліки й турбота рідних" },
     text: { en: "Gentle medicine reminders that work offline, doctor's visit cards and adding medicines from a photo. Family members connect by QR code and hear when a dose is missed.",
             uk: "Лагідні нагадування про ліки, що працюють без інтернету, картки візитів до лікаря і додавання ліків з фото. Рідні підключаються за QR-кодом і дізнаються, коли дозу пропущено." },
+    note: { en: "MedHug is a reminder, not a medical device. It does not give medical advice and does not check doses or interactions. Always follow your doctor's or pharmacist's instructions. In an emergency call 112 or your local emergency number.",
+            uk: "MedHug лише нагадує, це не медичний виріб. Застосунок не дає медичних порад і не перевіряє дози чи сумісність ліків. Завжди дотримуйтеся вказівок лікаря або фармацевта. У разі небезпеки телефонуйте 112 або 103." },
     appStore: null, play: null,
     privacy: "https://takoval.github.io/blackout-data/medhug/privacy/" },
+  { id: "avtonomka", icon: "img/avtonomka.png",
+    name: { en: "Avtonomka: Power Usage Calculator", uk: "Автономка: калькулятор споживання" },
+    text: { en: "How long your power station lasts: outage schedule, charge forecast and reminders.",
+            uk: "Скільки протримається станція: графік відключень, прогноз заряду, нагадування." },
+    note: { en: "Runtime and charge figures are estimates. Check the manuals of your power station and devices; for wiring and installation ask a qualified electrician.",
+            uk: "Час роботи й заряд розраховано приблизно. Звіряйтеся з інструкціями станції та приладів; підключення до мережі доручайте кваліфікованому електрику." },
+    appStore: "https://apps.apple.com/app/id6842654249", play: null,
+    privacy: "https://takoval.github.io/blackout-data/privacy/" },
+  { id: "genready", icon: "img/genready.png",
+    name: { en: "GenReady: Generator Log", uk: "GenReady: щоденник генератора" },
+    text: { en: "Track generator run hours, oil changes and fuel. Know what you can power.",
+            uk: "Мотогодини, заміна оливи й пальне генератора. Знайте, що можна підключити." },
+    note: { en: "Service intervals and wattages are typical values: follow your generator's manual. Never run a generator indoors or near windows: exhaust contains carbon monoxide, which can kill.",
+            uk: "Інтервали обслуговування й потужності типові: дотримуйтеся інструкції вашого генератора. Ніколи не запускайте генератор у приміщенні чи біля вікон: у вихлопі є чадний газ, який може вбити." },
+    appStore: null, play: null,
+    privacy: "https://takoval.github.io/blackout-data/genready/privacy/" },
+  { id: "yardready", icon: "img/yardready.png",
+    name: { en: "YardReady: Mower & Tool Log", uk: "YardReady: косарка і техніка" },
+    text: { en: "Engine hours, maintenance reminders and a 2-stroke mix calculator. Offline.",
+            uk: "Мотогодини, нагадування про обслуговування й калькулятор суміші 2Т. Офлайн." },
+    note: { en: "Intervals and mix ratios are typical values: always follow the manufacturer's manual for your equipment and its safety instructions.",
+            uk: "Інтервали й пропорції суміші типові: завжди дотримуйтеся інструкції виробника вашої техніки та її правил безпеки." },
+    appStore: null, play: null,
+    privacy: "https://takoval.github.io/blackout-data/yardready/privacy/" },
+  { id: "septicready", icon: "img/septicready.png",
+    name: { en: "SepticReady: Septic & Well", uk: "SepticReady: септик і вода" },
+    text: { en: "Septic pumping, holding tank forecast, well water tests and softener salt.",
+            uk: "Відкачування септика, прогноз вигрібної ями, аналізи води зі свердловини, сіль." },
+    note: { en: "Pumping intervals and forecasts are estimates. Follow local rules and qualified service providers. Whether water is safe to drink is decided by an accredited laboratory, not by the app.",
+            uk: "Інтервали відкачування й прогнози приблизні. Дотримуйтеся місцевих правил і порад фахівців. Чи придатна вода для пиття, визначає акредитована лабораторія, а не застосунок." },
+    appStore: null, play: null,
+    privacy: "https://takoval.github.io/blackout-data/septicready/privacy/" },
+  { id: "woodready", icon: "img/woodready.png",
+    name: { en: "WoodReady: Firewood & Stove", uk: "WoodReady: дрова і піч" },
+    text: { en: "How much firewood is left, how many days it lasts, when to sweep the chimney.",
+            uk: "Скільки лишилось дров, на скільки днів вистачить і коли чистити димохід." },
+    note: { en: "Forecasts are estimates. Have your chimney inspected by a qualified sweep and keep working smoke and carbon monoxide alarms.",
+            uk: "Прогнози приблизні. Доручайте перевірку димоходу кваліфікованому сажотрусу й тримайте справні датчики диму та чадного газу." },
+    appStore: null, play: null,
+    privacy: "https://takoval.github.io/blackout-data/woodready/privacy/" },
+];
+const GAMES = [
   { id: "polonyna", icon: "img/polonyna.png",
     name: { en: "Polonyna: Highland Board Game", uk: "Полонина: настільна гра" },
     text: { en: "Hex trading strategy: settle a Carpathian valley, trade, build homesteads and villages, and race to 10 renown against bots or friends online.",
@@ -81,6 +132,12 @@ const GAMES = [
             uk: "Покрокова артилерія з бабаками: цілься, стріляй і розноси землю на шматки." },
     appStore: "https://apps.apple.com/app/id6840626747", play: null,
     privacy: "https://babakh.polonyna.net/privacy" },
+  { id: "hue-haul", icon: "img/hue-haul.png",
+    name: { en: "Hue Haul: Color Truck Puzzle", uk: "Hue Haul: Кольорові вантажі" },
+    text: { en: "Tap crates, mix colours and load every truck before the dock fills up.",
+            uk: "Торкайся ящиків, змішуй кольори й завантаж кожну вантажівку, поки док не заповнився." },
+    appStore: "https://apps.apple.com/app/id6842914727", play: null,
+    privacy: "https://takoval.github.io/hue-haul/privacy.html" },
   { id: "dots", icon: "img/dots.png",
     name: { en: "Dots: Squared Paper Game", uk: "Точки: гра в клітинку" },
     text: { en: "The pencil and paper classic: surround your rival's dots on squared paper. Hand-drawn ink, bots of three levels, two players on one phone.",
@@ -89,33 +146,40 @@ const GAMES = [
     privacy: "https://dots-game.polonyna.net/privacy" },
 ];
 const T = {
-  en: { title: "Taras Karabas", sub: "Games and apps for iPhone and Android, made in Ukraine. Every one is free to try.",
-        soon: "coming soon", privacy: "Privacy policy",
+  en: { title: "Taras Karabas", sub: "Apps and games for iPhone and Android, made in Ukraine. Every one is free to try.",
+        apps: "Apps", games: "Games", soon: "coming soon", privacy: "Privacy policy",
         contact: 'Press, questions and promo codes: <a href="mailto:dupidupu3@gmail.com">dupidupu3@gmail.com</a>',
-        legal: "Developer: Taras Koval, sole proprietor (FOP), Kyiv, Ukraine. Apps are published under the name Taras Karabas." },
-  uk: { title: "Тарас Карабас", sub: "Ігри й застосунки для iPhone та Android, зроблені в Україні. Кожен можна спробувати безкоштовно.",
-        soon: "незабаром", privacy: "Політика конфіденційності",
+        legal: "Developer: Taras Koval, sole proprietor (FOP), Kyiv, Ukraine. Apps are published under the name Taras Karabas.",
+        terms: '<a href="terms.html?lang=en">Terms of use and disclaimer</a>' },
+  uk: { title: "Тарас Карабас", sub: "Застосунки й ігри для iPhone та Android, зроблені в Україні. Кожен можна спробувати безкоштовно.",
+        apps: "Застосунки", games: "Ігри", soon: "незабаром", privacy: "Політика конфіденційності",
         contact: 'Преса, запитання і промокоди: <a href="mailto:dupidupu3@gmail.com">dupidupu3@gmail.com</a>',
-        legal: "Розробник: ФОП Коваль Тарас, Київ, Україна. Застосунки виходять під іменем Тарас Карабас." },
+        legal: "Розробник: ФОП Коваль Тарас, Київ, Україна. Застосунки виходять під іменем Тарас Карабас.",
+        terms: '<a href="terms.html?lang=uk">Умови використання й застереження</a>' },
 };
 function store(label, url, t) {
   return url ? `<a href="${url}" rel="noopener">${label}</a>` : `<span>${label}: ${t.soon}</span>`;
+}
+function cards(list, lang, t) {
+  return list.map(g => `
+    <section class="game" id="${g.id}">
+      <img src="${g.icon}" alt="" width="96" height="96">
+      <div>
+        <h2>${g.name[lang]}</h2>
+        <p>${g.text[lang]}</p>
+        ${g.note ? `<p class="note">${g.note[lang]}</p>` : ""}
+        <div class="stores">${store("App Store", g.appStore, t)}${store("Google Play", g.play, t)}</div>
+        <div class="small"><a href="${g.privacy}">${t.privacy}</a></div>
+      </div>
+    </section>`).join("");
 }
 function render(lang) {
   const t = T[lang];
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(el => { el.innerHTML = t[el.dataset.t]; });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  document.getElementById("games").innerHTML = GAMES.map(g => `
-    <section class="game" id="${g.id}">
-      <img src="${g.icon}" alt="" width="96" height="96">
-      <div>
-        <h2>${g.name[lang]}</h2>
-        <p>${g.text[lang]}</p>
-        <div class="stores">${store("App Store", g.appStore, t)}${store("Google Play", g.play, t)}</div>
-        <div class="small"><a href="${g.privacy}">${t.privacy}</a></div>
-      </div>
-    </section>`).join("");
+  document.getElementById("app-list").innerHTML = cards(APPS, lang, t);
+  document.getElementById("games").innerHTML = cards(GAMES, lang, t);
 }
 const asked = new URLSearchParams(location.search).get("lang");
 const lang = asked in T ? asked : (navigator.language || "en").toLowerCase().startsWith("uk") ? "uk" : "en";
